@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Singapore Rent Reality Check — free rent calculator for newcomers</title>
+<meta name="description" content="Free tool: enter your budget, commute and situation — get your matched Singapore districts, true monthly cost, and the upfront cash you'll really need. No signup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Singapore Rent Reality Check","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator for people moving to Singapore: matched districts, true monthly rental cost, and upfront cash needed."}
+</script>
+<style>
+  :root{--cream:#F6F3EC;--paper:#FBFAF6;--sand:#ECE6D8;--ink:#1A1712;--muted:#726B5E;--terra:#C2502A;--amber:#E0843C;--line:rgba(26,23,18,.14);}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--cream);color:var(--ink);font-family:"Inter",sans-serif;line-height:1.6;}
+  .serif{font-family:"Fraunces",serif;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px;}
+  header{background:var(--ink);color:var(--cream);padding:64px 0 56px;}
+  .kick{font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);font-size:13px;}
+  h1{font-family:"Fraunces",serif;font-weight:900;font-size:clamp(34px,6vw,58px);line-height:1.04;margin-top:14px;letter-spacing:-.5px;}
+  h1 .em{color:var(--amber);font-style:italic;}
+  .sub{color:rgba(246,243,236,.82);margin-top:16px;font-size:17px;max-width:560px;}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px;margin-top:26px;box-shadow:0 10px 30px rgba(26,23,18,.06);}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:640px){.grid{grid-template-columns:1fr;}}
+  label{font-weight:700;font-size:13.5px;display:block;margin-bottom:7px;letter-spacing:.02em;}
+  select,input[type=number]{width:100%;padding:12px 14px;border:1.6px solid var(--line);border-radius:9px;font-family:"Inter";font-size:15.5px;background:#fff;color:var(--ink);}
+  select:focus,input:focus{outline:none;border-color:var(--terra);}
+  .btn{display:inline-block;background:var(--terra);color:#fff;font-weight:800;font-size:16px;border:none;border-radius:10px;padding:14px 30px;cursor:pointer;margin-top:22px;letter-spacing:.02em;}
+  .btn:hover{background:#a8431f;}
+  h2{font-family:"Fraunces",serif;font-weight:900;font-size:26px;margin:34px 0 6px;}
+  .muted{color:var(--muted);font-size:14px;}
+  .row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dotted var(--line);font-size:15.5px;}
+  .row b{font-weight:700;}
+  .row .v{font-weight:700;color:var(--ink);white-space:nowrap;}
+  .total{border-top:2px solid var(--ink);border-bottom:none;margin-top:4px;padding-top:14px;}
+  .total .v{color:var(--terra);font-size:19px;}
+  .pill{display:inline-block;background:var(--sand);border-radius:30px;padding:5px 13px;font-size:13px;font-weight:700;margin:0 6px 8px 0;}
+  .distcard{border:1.6px solid var(--line);border-radius:11px;padding:16px 18px;margin-bottom:12px;background:#fff;}
+  .distcard .nm{font-family:"Fraunces";font-weight:700;font-size:19px;}
+  .distcard .why{font-size:14px;color:var(--muted);margin-top:3px;}
+  .flag{padding-left:26px;position:relative;font-size:14.5px;margin-bottom:9px;}
+  .flag:before{content:"✗";position:absolute;left:0;color:var(--terra);font-weight:800;}
+  .cta{background:var(--ink);color:var(--cream);border-radius:14px;padding:30px;margin:36px 0 60px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;}
+  .cta .t{font-family:"Fraunces";font-weight:900;font-size:23px;line-height:1.25;}
+  .cta .t .em{color:var(--amber);font-style:italic;}
+  .cta p{color:rgba(246,243,236,.8);font-size:14.5px;margin-top:6px;max-width:430px;}
+  .cta a{background:var(--terra);color:#fff;font-weight:800;text-decoration:none;padding:13px 26px;border-radius:10px;white-space:nowrap;}
+  #result{display:none;}
+  footer{padding:26px 0 44px;color:var(--muted);font-size:12.5px;}
+  .note{font-size:12.5px;color:var(--muted);margin-top:14px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kick">Moving to Singapore · Free tool</div>
+    <h1>Rent Reality <span class="em">Check.</span></h1>
+    <div class="sub">Tell it who you are, what you earn and where you'll commute — get your matched districts, the true monthly cost, and the cash you'll need upfront. No signup, runs in your browser.</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label for="who">Who's moving?</label>
+        <select id="who">
+          <option value="student">Solo student</option>
+          <option value="solo">Solo professional</option>
+          <option value="couple">Couple</option>
+          <option value="family">Family with kids</option>
+        </select>
+      </div>
+      <div>
+        <label for="work">Main commute destination</label>
+        <select id="work">
+          <option value="cbd">CBD / Raffles Place</option>
+          <option value="onenorth">one-north / Science Park</option>
+          <option value="nus">NUS / Clementi</option>
+          <option value="ntu">NTU / Jurong</option>
+          <option value="changi">Changi / East side</option>
+          <option value="flex">Flexible / remote</option>
+        </select>
+      </div>
+      <div>
+        <label for="budget">Max monthly housing budget (S$)</label>
+        <input type="number" id="budget" value="2500" min="500" step="100">
+      </div>
+      <div>
+        <label for="lease">Planned stay</label>
+        <select id="lease">
+          <option value="1">About 1 year</option>
+          <option value="2">2+ years</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="run()">Run my reality check →</button>
+    <div class="note">Estimates are directional, based on typical 2025–26 market bands — always sanity-check against live listings.</div>
+  </div>
+
+  <div id="result">
+    <h2>Your housing match</h2>
+    <div id="housing"></div>
+
+    <h2>Districts to shortlist</h2>
+    <div class="muted" style="margin-bottom:12px;">Ranked for your commute and budget — shortlist 3, then apply the commute test at 8:30am on a weekday.</div>
+    <div id="districts"></div>
+
+    <h2>True monthly cost</h2>
+    <div class="card" style="margin-top:12px;" id="monthly"></div>
+
+    <h2>Cash needed before you get keys</h2>
+    <div class="card" style="margin-top:12px;" id="upfront"></div>
+
+    <h2>Your top red flags</h2>
+    <div class="card" style="margin-top:12px;" id="flags"></div>
+
+    <div class="cta">
+      <div style="flex:1;min-width:240px;">
+        <div class="t">This is the free 10%. The other 90% is in the <span class="em">Move-In Kit.</span></div>
+        <p>The 11-page guide + fillable planner: lease clauses that save you thousands, the scam radar, viewing checklist, budget planner and your first-30-days plan. US$9, instant download.</p>
+      </div>
+      <a href="https://payhip.com/b/wKgtQ" target="_blank" rel="noopener">Get the Kit → $9</a>
+    </div>
+  </div>
+
+  <footer>Independent educational guidance, not financial or legal advice. Norms and prices change — verify against official sources (CEA, IRAS) and live listings. · <a href="https://payhip.com/MoveInKit" style="color:var(--muted)">Move-In Kit</a></footer>
+</div>
+
+<script>
+const DISTRICTS=[
+ {n:"Queenstown / one-north",why:"Central-west, on the EW/CC lines, next to the tech park",tags:["onenorth","nus","cbd"],cost:3,fam:1,stu:1},
+ {n:"Clementi / West Coast",why:"Value rents, near NUS, malls and hawkers",tags:["nus","onenorth","ntu"],cost:2,fam:1,stu:2},
+ {n:"Newton / Novena",why:"Very central, hospitals and schools",tags:["cbd","flex"],cost:4,fam:2,stu:0},
+ {n:"Tiong Bahru / Outram",why:"Walkable, hip, quick hop to CBD",tags:["cbd","flex"],cost:3,fam:0,stu:1},
+ {n:"East Coast / Katong",why:"Beach, food scene, near Changi",tags:["changi","cbd","flex"],cost:3,fam:2,stu:0},
+ {n:"Tampines / Pasir Ris",why:"More space per dollar, malls, near Changi",tags:["changi"],cost:2,fam:2,stu:1},
+ {n:"Bukit Timah",why:"Green, landed feel, international schools",tags:["flex","nus"],cost:4,fam:2,stu:0},
+ {n:"Jurong East / Lakeside",why:"Transport hub, lower rents, near NTU",tags:["ntu"],cost:2,fam:1,stu:2},
+ {n:"Buona Vista / Holland V",why:"Between one-north and town, café belt",tags:["onenorth","nus","cbd"],cost:3,fam:1,stu:1},
+ {n:"Braddell / Toa Payoh",why:"Central HDB heartland, honest value",tags:["cbd","flex"],cost:2,fam:2,stu:1}
+];
+const fmt=n=>"S$"+n.toLocaleString();
+function run(){
+ const who=document.getElementById("who").value;
+ const work=document.getElementById("work").value;
+ const budget=+document.getElementById("budget").value||2500;
+ const lease=+document.getElementById("lease").value;
+
+ // housing type
+ let type,rent,note;
+ if(who==="student"||(who==="solo"&&budget<2200)){
+   type="Common room in a shared flat";
+   rent=Math.min(Math.max(budget*0.85,900),1900);
+   note="Solo on this budget, a room beats a whole unit — you pay for privacy, not space. Whole-unit privacy starts around S$2,800+.";
+ }else if(who==="family"||budget>=4200){
+   type=budget>=5200?"2–3BR condo":"Whole HDB flat (3–4 rooms)";
+   rent=Math.min(budget*0.92,budget);
+   note=budget<4200?"On this budget a family fits best in an HDB flat — more space per dollar than any condo.":"You have condo range — but an HDB flat frees up S$1,000+/mo if you'd rather save.";
+ }else{
+   type=budget>=3200?"1BR condo or whole HDB":"Whole HDB flat or large room";
+   rent=Math.min(budget*0.9,budget);
+   note="You're on the line between a whole HDB (value) and a 1BR condo (facilities). View both before deciding.";
+ }
+ rent=Math.round(rent/50)*50;
+ document.getElementById("housing").innerHTML=
+  `<div class="card" style="margin-top:12px;"><span class="pill">${type}</span><span class="pill">target rent ≈ ${fmt(rent)}/mo</span><div class="muted" style="margin-top:8px;">${note}</div></div>`;
+
+ // districts
+ const scored=DISTRICTS.map(d=>{
+   let s=0;
+   if(d.tags.includes(work))s+=3;
+   if(work==="flex")s+=1;
+   const afford=budget>=4000?4:budget>=3000?3:2;
+   s-= Math.max(0,d.cost-afford)*2;
+   if(who==="family")s+=d.fam;
+   if(who==="student")s+=d.stu;
+   return {...d,s};
+ }).sort((a,b)=>b.s-a.s).slice(0,3);
+ document.getElementById("districts").innerHTML=scored.map(d=>
+  `<div class="distcard"><div class="nm">${d.n}</div><div class="why">${d.why} · price feel: ${"$".repeat(d.cost)}</div></div>`).join("");
+
+ // monthly
+ const util=who==="family"?280:who==="couple"?200:type.includes("room")?60:160;
+ const net=type.includes("room")?0:52;
+ const aircon=type.includes("room")?0:30;
+ const transport=(who==="family"?2:1)*(work==="flex"?60:110);
+ const total=rent+util+net+aircon+transport;
+ document.getElementById("monthly").innerHTML=
+  `<div class="row"><b>Rent</b><span class="v">${fmt(rent)}</span></div>
+   <div class="row"><b>Utilities</b><span class="v">${util?fmt(util):"usually included"}</span></div>
+   <div class="row"><b>Internet</b><span class="v">${net?fmt(net):"usually included"}</span></div>
+   <div class="row"><b>Aircon servicing (avg/mo)</b><span class="v">${aircon?fmt(aircon):"landlord/included"}</span></div>
+   <div class="row"><b>Transport (SimplyGo)</b><span class="v">${fmt(transport)}</span></div>
+   <div class="row total"><b>True monthly cost</b><span class="v">≈ ${fmt(total)}</span></div>`;
+
+ // upfront
+ const deposit=rent*lease, advance=rent, stamp=Math.round(rent*12*lease*0.004);
+ const up=deposit+advance+stamp;
+ document.getElementById("upfront").innerHTML=
+  `<div class="row"><b>Security deposit (${lease} mo)</b><span class="v">${fmt(deposit)}</span></div>
+   <div class="row"><b>First month's rent</b><span class="v">${fmt(advance)}</span></div>
+   <div class="row"><b>Lease stamp duty (~0.4%)</b><span class="v">${fmt(stamp)}</span></div>
+   <div class="row total"><b>Cash to get keys</b><span class="v">≈ ${fmt(up)}</span></div>
+   <div class="note">${lease===2?"On a 2-year lease, insist on a diplomatic clause — it lets you exit after 12 months if you leave Singapore.":"Landlords often price 1-year leases higher. If you might stay longer, ask for the 2-year rate with a diplomatic clause."}</div>`;
+
+ // flags
+ const flags=[
+  "Anyone asking for a deposit before you've viewed the actual unit",
+  type.includes("room")?"Rooms priced far below the block's going rate — bait listings":"“Landlord overseas, will mail the keys once you pay”",
+  "No CEA registration number when you ask (every licensed agent has one)",
+  who==="family"?"Leases without a minor-repairs cap — one broken compressor becomes your bill":"Pressure to decide today because “many people are interested”"
+ ];
+ document.getElementById("flags").innerHTML=flags.map(f=>`<div class="flag">${f}</div>`).join("");
+
+ document.getElementById("result").style.display="block";
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+if(location.hash==="#demo"){window.addEventListener("load",()=>run());}
+</script>
+</body>
+</html>
